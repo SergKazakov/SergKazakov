@@ -1,7 +1,7 @@
 on: workflow_call
 
 jobs:
-  ci:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -12,22 +12,6 @@ jobs:
           - run: bun lint
           - run: bun run test
           - run: bun run build
-      - uses: actions/upload-artifact@v7
-        with:
-          name: artifacts
-          include-hidden-files: true
-          path: |
-            .dockerignore
-            app
-            compose.yaml
-
-  deploy:
-    needs: ci
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: artifacts
       - uses: appleboy/scp-action@v1
         with:
           host: ${{ secrets.SSH_HOST }}
